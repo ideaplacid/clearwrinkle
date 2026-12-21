@@ -11,6 +11,8 @@ static void run_ops() {
     decode_vlq_sequence();
     destination_city_path_chain();
     detect_monotonic_array();
+    sum_over_submasks();
+    check_skew_symmetric_matrix();
 }
 
 int main() {

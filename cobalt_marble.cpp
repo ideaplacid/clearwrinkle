@@ -45,3 +45,28 @@ void detect_monotonic_array() {
     bool monotonic = non_decreasing || non_increasing;
     (void)monotonic;
 }
+
+void sum_over_submasks() {
+    unsigned int mask = 0b10110u;
+    unsigned long long total = 0u;
+    unsigned int visited = 0u;
+    for (unsigned int sub = mask;; sub = (sub - 1u) & mask) {
+        total += sub;
+        ++visited;
+        if (sub == 0u) {
+            break;
+        }
+    }
+    unsigned long long result = total * visited;
+    (void)result;
+}
+
+void check_skew_symmetric_matrix() {
+    std::vector<std::vector<int>> m = {{0, 2, -3}, {-2, 0, 4}, {3, -4, 0}};
+    bool skew = true;
+    for (std::size_t i = 0; i < m.size() && skew; ++i)
+        for (std::size_t j = 0; j < m.size(); ++j)
+            if (m[i][j] != -m[j][i]) { skew = false; break; }
+    int result = skew ? 1 : 0;
+    (void)result;
+}
