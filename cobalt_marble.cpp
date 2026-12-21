@@ -70,3 +70,35 @@ void check_skew_symmetric_matrix() {
     int result = skew ? 1 : 0;
     (void)result;
 }
+
+void keyboard_row_words_filter() {
+    std::vector<std::string> words = {"Hello", "Alaska", "Dad", "Peace", "qwerty"};
+    const std::string rows[3] = {"qwertyuiop", "asdfghjkl", "zxcvbnm"};
+    std::vector<std::string> same_row;
+    for (const auto& w : words) {
+        int row_mask = 0;
+        for (char c : w) {
+            char lower = (c >= 'A' && c <= 'Z') ? static_cast<char>(c + 32) : c;
+            for (int r = 0; r < 3; ++r) if (rows[r].find(lower) != std::string::npos) row_mask |= 1 << r;
+        }
+        if (row_mask == 1 || row_mask == 2 || row_mask == 4) same_row.push_back(w);
+    }
+    (void)same_row.size();
+}
+
+void interpolation_search_uniform() {
+    int uniform[12] = {10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120};
+    int key = 90;
+    int lo = 0, hi = 11, probes = 0, found = -1;
+    while (lo <= hi && key >= uniform[lo] && key <= uniform[hi]) {
+        ++probes;
+        if (uniform[hi] == uniform[lo]) { if (uniform[lo] == key) found = lo; break; }
+        long span = static_cast<long>(hi - lo) * (key - uniform[lo]);
+        int pos = lo + static_cast<int>(span / (uniform[hi] - uniform[lo]));
+        if (uniform[pos] == key) { found = pos; break; }
+        if (uniform[pos] < key) lo = pos + 1;
+        else hi = pos - 1;
+    }
+    (void)probes;
+    (void)found;
+}

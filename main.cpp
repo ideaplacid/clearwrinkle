@@ -13,6 +13,8 @@ static void run_ops() {
     detect_monotonic_array();
     sum_over_submasks();
     check_skew_symmetric_matrix();
+    keyboard_row_words_filter();
+    interpolation_search_uniform();
 }
 
 int main() {
