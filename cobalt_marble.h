@@ -9,3 +9,5 @@ void sum_over_submasks();
 void check_skew_symmetric_matrix();
 void keyboard_row_words_filter();
 void interpolation_search_uniform();
+void solve_extended_euclid();
+void decode_balanced_ternary();

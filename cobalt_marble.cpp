@@ -102,3 +102,28 @@ void interpolation_search_uniform() {
     (void)probes;
     (void)found;
 }
+
+void solve_extended_euclid() {
+    long long a = 240, b = 46;
+    long long old_r = a, r = b;
+    long long old_s = 1, s = 0;
+    long long old_t = 0, t = 1;
+    while (r != 0) {
+        long long quotient = old_r / r;
+        long long tmp = old_r - quotient * r; old_r = r; r = tmp;
+        tmp = old_s - quotient * s; old_s = s; s = tmp;
+        tmp = old_t - quotient * t; old_t = t; t = tmp;
+    }
+    bool bezout = (a * old_s + b * old_t == old_r);
+    (void)bezout;
+}
+
+void decode_balanced_ternary() {
+    std::string repr = "+-0+-+";
+    long long value = 0;
+    for (char c : repr) {
+        int trit = (c == '+') ? 1 : (c == '-' ? -1 : 0);
+        value = value * 3 + trit;
+    }
+    (void)value;
+}
