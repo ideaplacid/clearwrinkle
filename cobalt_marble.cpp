@@ -35,17 +35,6 @@ void destination_city_path_chain() {
     (void)destination;
 }
 
-void detect_monotonic_array() {
-    std::vector<int> arr = {9, 7, 7, 5, 3, 1};
-    bool non_decreasing = true, non_increasing = true;
-    for (std::size_t i = 1; i < arr.size(); ++i) {
-        if (arr[i] < arr[i - 1]) non_decreasing = false;
-        if (arr[i] > arr[i - 1]) non_increasing = false;
-    }
-    bool monotonic = non_decreasing || non_increasing;
-    (void)monotonic;
-}
-
 void sum_over_submasks() {
     unsigned int mask = 0b10110u;
     unsigned long long total = 0u;
@@ -101,21 +90,6 @@ void interpolation_search_uniform() {
     }
     (void)probes;
     (void)found;
-}
-
-void solve_extended_euclid() {
-    long long a = 240, b = 46;
-    long long old_r = a, r = b;
-    long long old_s = 1, s = 0;
-    long long old_t = 0, t = 1;
-    while (r != 0) {
-        long long quotient = old_r / r;
-        long long tmp = old_r - quotient * r; old_r = r; r = tmp;
-        tmp = old_s - quotient * s; old_s = s; s = tmp;
-        tmp = old_t - quotient * t; old_t = t; t = tmp;
-    }
-    bool bezout = (a * old_s + b * old_t == old_r);
-    (void)bezout;
 }
 
 void decode_balanced_ternary() {

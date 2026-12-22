@@ -10,12 +10,10 @@ static void run_ops() {
     sum_pair();
     decode_vlq_sequence();
     destination_city_path_chain();
-    detect_monotonic_array();
     sum_over_submasks();
     check_skew_symmetric_matrix();
     keyboard_row_words_filter();
     interpolation_search_uniform();
-    solve_extended_euclid();
     decode_balanced_ternary();
 }
 
