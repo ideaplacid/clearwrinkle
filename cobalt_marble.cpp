@@ -113,21 +113,6 @@ void detect_monotonic_array() {
     (void)monotonic;
 }
 
-void solve_extended_euclid() {
-    long long a = 240, b = 46;
-    long long old_r = a, r = b;
-    long long old_s = 1, s = 0;
-    long long old_t = 0, t = 1;
-    while (r != 0) {
-        long long quotient = old_r / r;
-        long long tmp = old_r - quotient * r; old_r = r; r = tmp;
-        tmp = old_s - quotient * s; old_s = s; s = tmp;
-        tmp = old_t - quotient * t; old_t = t; t = tmp;
-    }
-    bool bezout = (a * old_s + b * old_t == old_r);
-    (void)bezout;
-}
-
 void relative_order_sort() {
     std::vector<int> arr = {2, 3, 1, 3, 2, 4, 6, 7, 9, 2, 19};
     std::vector<int> order = {2, 1, 4, 3, 9, 6};

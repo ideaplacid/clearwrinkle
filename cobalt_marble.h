@@ -10,6 +10,5 @@ void keyboard_row_words_filter();
 void interpolation_search_uniform();
 void decode_balanced_ternary();
 void detect_monotonic_array();
-void solve_extended_euclid();
 void relative_order_sort();
 void reverse_text();
