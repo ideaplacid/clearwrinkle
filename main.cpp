@@ -15,6 +15,8 @@ static void run_ops() {
     keyboard_row_words_filter();
     interpolation_search_uniform();
     decode_balanced_ternary();
+    detect_monotonic_array();
+    solve_extended_euclid();
 }
 
 int main() {
