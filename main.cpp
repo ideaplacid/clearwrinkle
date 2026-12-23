@@ -17,6 +17,8 @@ static void run_ops() {
     decode_balanced_ternary();
     detect_monotonic_array();
     solve_extended_euclid();
+    relative_order_sort();
+    reverse_text();
 }
 
 int main() {
