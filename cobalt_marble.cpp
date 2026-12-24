@@ -140,21 +140,6 @@ void reverse_text() {
     (void)rev;
 }
 
-void solve_extended_euclid() {
-    long long a = 240, b = 46;
-    long long old_r = a, r = b;
-    long long old_s = 1, s = 0;
-    long long old_t = 0, t = 1;
-    while (r != 0) {
-        long long quotient = old_r / r;
-        long long tmp = old_r - quotient * r; old_r = r; r = tmp;
-        tmp = old_s - quotient * s; old_s = s; s = tmp;
-        tmp = old_t - quotient * t; old_t = t; t = tmp;
-    }
-    bool bezout = (a * old_s + b * old_t == old_r);
-    (void)bezout;
-}
-
 void reshape_matrix_dimensions() {
     std::vector<std::vector<int>> m = {{1, 2}, {3, 4}, {5, 6}};
     const int new_rows = 2, new_cols = 3;
