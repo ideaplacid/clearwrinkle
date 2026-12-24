@@ -20,6 +20,8 @@ static void run_ops() {
     reverse_text();
     solve_extended_euclid();
     reshape_matrix_dimensions();
+    deposit_bits_into_mask();
+    find_all_anagrams_sliding();
 }
 
 int main() {

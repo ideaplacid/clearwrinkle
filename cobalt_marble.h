@@ -14,3 +14,5 @@ void relative_order_sort();
 void reverse_text();
 void solve_extended_euclid();
 void reshape_matrix_dimensions();
+void deposit_bits_into_mask();
+void find_all_anagrams_sliding();

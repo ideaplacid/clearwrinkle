@@ -167,3 +167,37 @@ void reshape_matrix_dimensions() {
     for (int c = 0; c < new_cols; ++c) result = result * 10 + reshaped[1][c];
     (void)result;
 }
+
+void deposit_bits_into_mask() {
+    unsigned int packed = 0b1011u;
+    unsigned int mask = 0b01011010u;
+    unsigned int spread = 0u;
+    unsigned int source_bit = 0u;
+    for (unsigned int bit = 0; bit < 8u; ++bit) {
+        if ((mask >> bit) & 1u) {
+            spread |= ((packed >> source_bit) & 1u) << bit;
+            ++source_bit;
+        }
+    }
+    unsigned int result = spread;
+    (void)result;
+}
+
+void find_all_anagrams_sliding() {
+    std::string s = "cbaebabacd", p = "abc";
+    std::vector<std::size_t> starts;
+    if (p.size() <= s.size()) {
+        int need[26] = {0}, window[26] = {0};
+        for (char c : p) ++need[c - 'a'];
+        for (std::size_t i = 0; i < s.size(); ++i) {
+            ++window[s[i] - 'a'];
+            if (i >= p.size()) --window[s[i - p.size()] - 'a'];
+            if (i + 1 >= p.size()) {
+                bool same = true;
+                for (int k = 0; k < 26; ++k) if (need[k] != window[k]) same = false;
+                if (same) starts.push_back(i + 1 - p.size());
+            }
+        }
+    }
+    (void)starts.size();
+}
