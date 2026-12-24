@@ -18,6 +18,8 @@ static void run_ops() {
     detect_monotonic_array();
     relative_order_sort();
     reverse_text();
+    solve_extended_euclid();
+    reshape_matrix_dimensions();
 }
 
 int main() {

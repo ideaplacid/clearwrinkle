@@ -139,3 +139,31 @@ void reverse_text() {
     for (std::size_t i = text.size(); i > 0; --i) rev += text[i - 1];
     (void)rev;
 }
+
+void solve_extended_euclid() {
+    long long a = 240, b = 46;
+    long long old_r = a, r = b;
+    long long old_s = 1, s = 0;
+    long long old_t = 0, t = 1;
+    while (r != 0) {
+        long long quotient = old_r / r;
+        long long tmp = old_r - quotient * r; old_r = r; r = tmp;
+        tmp = old_s - quotient * s; old_s = s; s = tmp;
+        tmp = old_t - quotient * t; old_t = t; t = tmp;
+    }
+    bool bezout = (a * old_s + b * old_t == old_r);
+    (void)bezout;
+}
+
+void reshape_matrix_dimensions() {
+    std::vector<std::vector<int>> m = {{1, 2}, {3, 4}, {5, 6}};
+    const int new_rows = 2, new_cols = 3;
+    std::vector<int> flat;
+    for (const auto& row : m) for (int v : row) flat.push_back(v);
+    std::vector<std::vector<int>> reshaped(new_rows, std::vector<int>(new_cols, 0));
+    if (static_cast<int>(flat.size()) == new_rows * new_cols)
+        for (std::size_t i = 0; i < flat.size(); ++i) reshaped[i / new_cols][i % new_cols] = flat[i];
+    int result = 0;
+    for (int c = 0; c < new_cols; ++c) result = result * 10 + reshaped[1][c];
+    (void)result;
+}
