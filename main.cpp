@@ -21,6 +21,8 @@ static void run_ops() {
     reshape_matrix_dimensions();
     deposit_bits_into_mask();
     find_all_anagrams_sliding();
+    solve_extended_euclid();
+    sorted_set_difference();
 }
 
 int main() {

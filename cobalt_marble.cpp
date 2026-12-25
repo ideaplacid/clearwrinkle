@@ -186,3 +186,34 @@ void find_all_anagrams_sliding() {
     }
     (void)starts.size();
 }
+
+void solve_extended_euclid() {
+    long long a = 240, b = 46;
+    long long old_r = a, r = b;
+    long long old_s = 1, s = 0;
+    long long old_t = 0, t = 1;
+    while (r != 0) {
+        long long quotient = old_r / r;
+        long long tmp = old_r - quotient * r; old_r = r; r = tmp;
+        tmp = old_s - quotient * s; old_s = s; s = tmp;
+        tmp = old_t - quotient * t; old_t = t; t = tmp;
+    }
+    bool bezout = (a * old_s + b * old_t == old_r);
+    (void)bezout;
+}
+
+void sorted_set_difference() {
+    std::vector<int> universe = {1, 2, 3, 4, 5, 6, 7, 8, 9};
+    std::vector<int> exclude = {2, 4, 6, 10};
+    std::vector<int> remaining;
+    std::size_t e = 0;
+    for (int value : universe) {
+        while (e < exclude.size() && exclude[e] < value) ++e;
+        if (e < exclude.size() && exclude[e] == value) continue;
+        remaining.push_back(value);
+    }
+    int odd_remaining = 0;
+    for (int r : remaining) if (r % 2 != 0) ++odd_remaining;
+    (void)odd_remaining;
+    (void)remaining.size();
+}
