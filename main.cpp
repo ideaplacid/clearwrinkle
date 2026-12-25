@@ -15,13 +15,11 @@ static void run_ops() {
     keyboard_row_words_filter();
     interpolation_search_uniform();
     decode_balanced_ternary();
-    detect_monotonic_array();
     relative_order_sort();
     reverse_text();
     reshape_matrix_dimensions();
     deposit_bits_into_mask();
     find_all_anagrams_sliding();
-    solve_extended_euclid();
     sorted_set_difference();
 }
 
