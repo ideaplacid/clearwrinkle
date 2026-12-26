@@ -157,25 +157,6 @@ void deposit_bits_into_mask() {
     (void)result;
 }
 
-void find_all_anagrams_sliding() {
-    std::string s = "cbaebabacd", p = "abc";
-    std::vector<std::size_t> starts;
-    if (p.size() <= s.size()) {
-        int need[26] = {0}, window[26] = {0};
-        for (char c : p) ++need[c - 'a'];
-        for (std::size_t i = 0; i < s.size(); ++i) {
-            ++window[s[i] - 'a'];
-            if (i >= p.size()) --window[s[i - p.size()] - 'a'];
-            if (i + 1 >= p.size()) {
-                bool same = true;
-                for (int k = 0; k < 26; ++k) if (need[k] != window[k]) same = false;
-                if (same) starts.push_back(i + 1 - p.size());
-            }
-        }
-    }
-    (void)starts.size();
-}
-
 void sorted_set_difference() {
     std::vector<int> universe = {1, 2, 3, 4, 5, 6, 7, 8, 9};
     std::vector<int> exclude = {2, 4, 6, 10};

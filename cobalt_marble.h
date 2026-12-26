@@ -13,5 +13,4 @@ void relative_order_sort();
 void reverse_text();
 void reshape_matrix_dimensions();
 void deposit_bits_into_mask();
-void find_all_anagrams_sliding();
 void sorted_set_difference();

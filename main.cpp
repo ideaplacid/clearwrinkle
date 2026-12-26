@@ -19,7 +19,6 @@ static void run_ops() {
     reverse_text();
     reshape_matrix_dimensions();
     deposit_bits_into_mask();
-    find_all_anagrams_sliding();
     sorted_set_difference();
 }
 
